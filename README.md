@@ -113,7 +113,7 @@ The bootstrap installer accepts .pkg.tar.xz and .pkg.tar.zst archives. After ins
 Package management
 
 One tool to fetch. One tool to install.
-The utilities in tools/ intentionally separate dependency resolution from installation:
+The utilities in tools/ (framerwork edition) or package-tools/ (full edition ) intentionally separate dependency resolution from installation:
 
 Tool
 
@@ -125,7 +125,7 @@ Resolve dependencies, fetch packages, reuse cached downloads and check SHA-256 h
 
     install.sh
 
-Extract XZ package archives and merge their payloads into the module.
+Extract XZ and ZST package archives and merge their payloads into the module.
     
     install-bootstraping.sh
 
