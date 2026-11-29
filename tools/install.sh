@@ -9,7 +9,7 @@ PKGLIST="$DEST/installed.txt"
 mkdir -p "$DEST"
 > "$PKGLIST"
 
-for PKG in *.pkg.tar.xz; do
+for PKG in *.pkg.tar.xz *.pkg.tar.zst; do
     [ -f "$PKG" ] || continue
 
     echo "Extracting: $PKG"
@@ -53,6 +53,6 @@ echo "Installation completed."
 rm -rf /data/local/tmp/gnu-rootfs/*
 
 # Clean downloaded packages
-rm -f /data/local/tmp/*.pkg.tar.xz
+rm -f /data/local/tmp/*.pkg.tar.xz /data/local/tmp/*.pkg.tar.zst
 
 echo "Cleanup completed."
