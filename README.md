@@ -14,6 +14,7 @@ No Termux dependency during normal operation; Termux is recommended for bootstra
 Minimal package fetching and installation tools without libalpm.
 How it works
 GNU/Android uses unshare, OverlayFS, bind mounts and pivot_root to build a hybrid root filesystem on demand. Unlike a conventional chroot with a separate distribution rootfs, it retains the Android environment while adding GNU libraries and applications.
+                 
                   GNU/Android session
           +----------------+----------------+
           | Android        | GNU userspace  |
@@ -25,6 +26,7 @@ GNU/Android uses unshare, OverlayFS, bind mounts and pivot_root to build a hybri
           +---------------------------------+
           |         Android Linux kernel    |
           +---------------------------------+
+
 The session exposes /lib as a link to /usr/lib, allowing compatible GNU ELF binaries to find their expected dynamic linker. /bin continues to point to /system/bin, while /var points to /usr/var.
 The default command search order prioritizes Android's /system/bin over GNU's /usr/bin. Use absolute paths such as /usr/bin/ls when a specific GNU implementation is required.
 Performance
