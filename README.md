@@ -1,4 +1,4 @@
-# GNU/Android
+#  GNU/Android
 
 Dual libc, one kernel.
 GNU/Android is a lightweight hybrid userspace framework for rooted AArch64 Android devices. It brings GNU/Linux applications into the native Android environment by allowing glibc and Bionic to coexist within a private mount namespace.
