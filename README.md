@@ -49,12 +49,12 @@ Small filesystem overheads may still arise from OverlayFS and mount lookups. No 
 
 Editions
 
-           Full Edition           Framework Edition
+                      |    Full Edition                                  |     Framework Edition
 
-        GNU userspace    Prebuilt             User-provided
-        glibc runtime    Included          Install manually
-    Initial bootstrap    Not required       Required
-       Intended users    Users seeking a ready-to-use environment               Experienced users building their own environment
+    GNU userspace     |   Prebuilt                                       |    User-provided
+    glibc runtime.    |  Included                                        |    Install manually
+    Initial bootstrap |   Not required                                   |    Required
+    Intended users    |  Users seeking a ready-to-use environment        |    Experienced users building their own environment
 
 
 Download the appropriate module ZIP from GitHub Releases.
@@ -93,8 +93,8 @@ Run a single GNU command without opening an interactive shell:
 
 Inside a session, Android commands and installed GNU commands are both available:
           
-          /system/bin/ls /
-          /usr/bin/ls /
+      /system/bin/ls /
+      /usr/bin/ls /
 
 Use exit to leave the interactive session. Changes to the module-backed directories persist across sessions.
 
@@ -104,9 +104,9 @@ The Framework Edition deliberately ships without a prebuilt GNU runtime. Install
 
 Use Termux to provide Python, curl, GNU tar, coreutils, sed and the required decompressors (xz, zstd). The bootstrap installer expects the standard Termux installation path (/data/data/com.termux/files/usr/bin).
 
-Download the required packages with tools/pacfetch.py into /data/local/tmp, review and independently verify them, then run the bootstrap installer from a root shell outside GNU/Android:
+Download the required packages with    tools/pacfetch.py into /data/local/tmp, review and independently verify them, then run the bootstrap installer from a root shell outside GNU/Android:
        
-       /system/bin/sh    /data/adb/modules/gnu_android/tools/install-bootstraping.sh
+       /system/bin/sh /data/adb/modules/gnu_android/tools/install-bootstraping.sh
 
 The bootstrap installer accepts .pkg.tar.xz and .pkg.tar.zst archives. After installing the necessary runtime, use gnu-shell --check to verify it. Consult the package documentation below for fetching options and limitations.
 
@@ -120,31 +120,53 @@ Tool
 Purpose
     
     pacfetch.py
+
 Resolve dependencies, fetch packages, reuse cached downloads and check SHA-256 hashes.
-install.sh
+
+    install.sh
+
 Extract XZ package archives and merge their payloads into the module.
-install-bootstraping.sh
+    
+    install-bootstraping.sh
+
 Install initial packages using Termux utilities.
-Example for an existing GNU/Android environment with Python and the required GNU utilities installed:
-cd /data/local/tmp
-python3 /data/adb/modules/gnu_android/tools/pacfetch.py git
+Example for an existing GNU/Android environment with Python and the required GNU utilities   installed:
+     
+    cd /data/local/tmp
+    python3 /data/adb/modules/gnu_android/tools/pacfetch.py git
+
 Review the archives, verify their authenticity and ensure the staging directory is clean before running:
-/system/bin/sh /data/adb/modules/gnu_android/tools/install.sh
+     
+     /system/bin/sh /data/adb/modules/gnu_android/tools/install.sh
 The installer processes matching archives in the current directory. Its default cleanup is intended for /data/local/tmp. It merges only usr/, etc/ and var/ payloads and uses overwrite-based installation. Successful installation is recorded in installed.txt; failed installations may be retried with the retained archives after checking the staging directory.
+
 See the detailed documentation:
+
 Pacfetch documentation
+
 Package installer documentation
+
 Limitations and safety
+
 This is not a complete Arch Linux distribution or a security sandbox.
+
 GNU/Android does not guarantee compatibility with every Arch Linux ARM package.
+
 The package tools do not provide transaction rollback, file ownership tracking, automatic uninstall or package hooks.
+
 SHA-256 checks against mirror metadata do not replace independent package signature verification.
+
 Do not overwrite a live glibc runtime or dynamic linker blindly; use an offline maintenance environment for such changes.
+
 Root access is powerful. A private mount namespace does not isolate access to Android data or make untrusted programs safe.
+
 Back up your module and important data before installing or updating packages.
+
 License and credits
+
 The GNU/Android framework is licensed under the MIT License. Bundled third-party software remains subject to its respective licenses.
+
 GNU/Android is an independent project and is not affiliated with Android, GNU, Arch Linux ARM, KernelSU or Magisk. Thanks to Arch Linux ARM and the open-source projects that make this framework possible.
+
 Keep It Simple, Stupid.
-YOU KNOW WHAT YOU ARE DOING.
 Dual libc, one kernel, endless possibilities.
