@@ -1,6 +1,6 @@
 # GNU/Android
 
-Two libcs, one kernel.
+Dual libc, one kernel.
 GNU/Android is a lightweight hybrid userspace framework for rooted AArch64 Android devices. It brings GNU/Linux applications into the native Android environment by allowing glibc and Bionic to coexist within a private mount namespace.
 Instead of replacing Android's userspace or running a separate Linux distribution, GNU/Android extends it with a writable GNU userspace at standard filesystem paths.
 Features
@@ -107,4 +107,4 @@ The GNU/Android framework is licensed under the MIT License. Bundled third-party
 GNU/Android is an independent project and is not affiliated with Android, GNU, Arch Linux ARM, KernelSU or Magisk. Thanks to Arch Linux ARM and the open-source projects that make this framework possible.
 Keep It Simple, Stupid.
 YOU KNOW WHAT YOU ARE DOING.
-Two libcs, one kernel, endless possibilities.
+Dual libc, one kernel, endless possibilities.
