@@ -1,18 +1,29 @@
 #  GNU/Android
 
 Dual libc, one kernel.
+
 GNU/Android is a lightweight hybrid userspace framework for rooted AArch64 Android devices. It brings GNU/Linux applications into the native Android environment by allowing glibc and Bionic to coexist within a private mount namespace.
 Instead of replacing Android's userspace or running a separate Linux distribution, GNU/Android extends it with a writable GNU userspace at standard filesystem paths.
+
 Features
+
 Native AArch64 execution with glibc and Bionic side by side.
+
 On-demand sessions with private mount namespaces.
 Writable /usr, /etc and /var backed by the module directory.
+
 Native Android commands and existing Android mounts remain accessible.
+
 Compatible Arch Linux ARM packages and GNU development tools.
+
 Near-native performance without CPU emulation or continuous syscall interception.
+
 No Termux dependency during normal operation; Termux is recommended for bootstrapping the Framework Edition.
+
 Minimal package fetching and installation tools without libalpm.
+
 How it works
+
 GNU/Android uses unshare, OverlayFS, bind mounts and pivot_root to build a hybrid root filesystem on demand. Unlike a conventional chroot with a separate distribution rootfs, it retains the Android environment while adding GNU libraries and applications.
                  
                   GNU/Android session
