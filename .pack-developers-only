@@ -1,0 +1,4 @@
+#!/system/bin/sh
+cd /data/local/tmp/gnu_android
+
+zip -r -9 -y /sdcard/GNU-Android-v1.0.7-scratch.zip .

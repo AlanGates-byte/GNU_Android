@@ -1,0 +1,6 @@
+id=gnu_android
+name=GNU-Android
+version=1.0.6-1
+versionCode=10005
+author=AlanGates-byte & Astra
+description=AArch64 glibc and Android Bionic in a private mount namespace. Launch on demand with gnu-shell.
