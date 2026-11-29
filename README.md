@@ -5,7 +5,7 @@ Dual libc, one kernel.
 GNU/Android is a lightweight hybrid userspace framework for rooted AArch64 Android devices. It brings GNU/Linux applications into the native Android environment by allowing glibc and Bionic to coexist within a private mount namespace.
 Instead of replacing Android's userspace or running a separate Linux distribution, GNU/Android extends it with a writable GNU userspace at standard filesystem paths.
 
-Features
+## Features
 
 Native AArch64 execution with glibc and Bionic side by side.
 
@@ -22,7 +22,7 @@ No Termux dependency during normal operation; Termux is recommended for bootstra
 
 Minimal package fetching and installation tools without libalpm.
 
-How it works
+## How it works
 
 GNU/Android uses unshare, OverlayFS, bind mounts and pivot_root to build a hybrid root filesystem on demand. Unlike a conventional chroot with a separate distribution rootfs, it retains the Android environment while adding GNU libraries and applications.
                  
@@ -41,13 +41,13 @@ GNU/Android uses unshare, OverlayFS, bind mounts and pivot_root to build a hybri
 The session exposes /lib as a link to /usr/lib, allowing compatible GNU ELF binaries to find their expected dynamic linker. /bin continues to point to /system/bin, while /var points to /usr/var.
 The default command search order prioritizes Android's /system/bin over GNU's /usr/bin. Use absolute paths such as /usr/bin/ls when a specific GNU implementation is required.
 
-Performance
+## Performance
 
 Most framework-specific work takes place during session initialization. Once initialized, GNU binaries execute directly on the device's CPU and Linux kernel, without an instruction emulator or a userspace syscall translation layer.
 
 Small filesystem overheads may still arise from OverlayFS and mount lookups. No formal performance benchmark is claimed.
 
-Editions
+## Editions
 
                       |    Full Edition                                  |     Framework Edition
 
@@ -59,7 +59,7 @@ Editions
 
 Download the appropriate module ZIP from GitHub Releases.
 
-Requirements
+## Requirements
 
 AArch64 Android device with authorized root access.
 Compatible KernelSU-based (including FinaSU) or Magisk environment with BusyBox.
@@ -70,7 +70,7 @@ Sufficient storage and compatible userspace packages.
 
 Tested on: Google Pixel 8 Pro, Android 17. Other devices, Android versions and root configurations are not guaranteed to work.
 
-Installation and usage
+## Installation and usage
 
 Download the desired edition from Releases and install it through a compatible root manager.
 
@@ -110,14 +110,13 @@ Download the required packages with    tools/pacfetch.py into /data/local/tmp, r
 
 The bootstrap installer accepts .pkg.tar.xz and .pkg.tar.zst archives. After installing the necessary runtime, use gnu-shell --check to verify it. Consult the package documentation below for fetching options and limitations.
 
-Package management
+## Package management
 
 One tool to fetch. One tool to install.
 The utilities in tools/ (framerwork edition) or package-tools/ (full edition ) intentionally separate dependency resolution from installation:
 
-Tool
+## Tool
 
-Purpose
     
     pacfetch.py
 
@@ -146,7 +145,7 @@ Pacfetch documentation
 
 Package installer documentation
 
-Limitations and safety
+## Limitations and safety
 
 This is not a complete Arch Linux distribution or a security sandbox.
 
@@ -162,7 +161,7 @@ Root access is powerful. A private mount namespace does not isolate access to An
 
 Back up your module and important data before installing or updating packages.
 
-License and credits
+## License and credits
 
 The GNU/Android framework is licensed under the MIT License. Bundled third-party software remains subject to its respective licenses.
 
