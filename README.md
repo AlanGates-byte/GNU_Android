@@ -40,59 +40,86 @@ GNU/Android uses unshare, OverlayFS, bind mounts and pivot_root to build a hybri
 
 The session exposes /lib as a link to /usr/lib, allowing compatible GNU ELF binaries to find their expected dynamic linker. /bin continues to point to /system/bin, while /var points to /usr/var.
 The default command search order prioritizes Android's /system/bin over GNU's /usr/bin. Use absolute paths such as /usr/bin/ls when a specific GNU implementation is required.
+
 Performance
+
 Most framework-specific work takes place during session initialization. Once initialized, GNU binaries execute directly on the device's CPU and Linux kernel, without an instruction emulator or a userspace syscall translation layer.
+
 Small filesystem overheads may still arise from OverlayFS and mount lookups. No formal performance benchmark is claimed.
+
 Editions
 
-Full Edition
-Framework Edition
-GNU userspace
-Prebuilt
-User-provided
-glibc runtime
-Included
-Install manually
-Initial bootstrap
-Not required
-Required
-Intended users
-Users seeking a ready-to-use environment
-Experienced users building their own environment
+           Full Edition           Framework Edition
+
+        GNU userspace    Prebuilt             User-provided
+        glibc runtime    Included          Install manually
+    Initial bootstrap    Not required       Required
+       Intended users    Users seeking a ready-to-use environment               Experienced users building their own environment
+
+
 Download the appropriate module ZIP from GitHub Releases.
+
 Requirements
+
 AArch64 Android device with authorized root access.
 Compatible KernelSU-based (including FinaSU) or Magisk environment with BusyBox.
+
 Kernel support for mount namespaces, tmpfs, OverlayFS, bind mounts and pivot_root.
+
 Sufficient storage and compatible userspace packages.
+
 Tested on: Google Pixel 8 Pro, Android 17. Other devices, Android versions and root configurations are not guaranteed to work.
+
 Installation and usage
+
 Download the desired edition from Releases and install it through a compatible root manager.
+
 Reboot to activate the installed module if required by the manager.
+
 For Framework Edition, bootstrap the GNU userspace before launching a session.
+
 Open an authorized root shell and run:
-unset ENV BASH_ENV
-/data/adb/modules/gnu_android/gnu-shell
+       
+       unset ENV BASH_ENV
+       /data/adb/modules/gnu_android/gnu-shell
+
 Check the environment and glibc runtime:
-/data/adb/modules/gnu_android/gnu-shell --check
+
+       /data/adb/modules/gnu_android/gnu-shell --check
+
 Run a single GNU command without opening an interactive shell:
-/data/adb/modules/gnu_android/gnu-shell -- /usr/bin/bash --version
+
+      /data/adb/modules/gnu_android/gnu-shell -- /usr/bin/bash --version
+
 Inside a session, Android commands and installed GNU commands are both available:
-/system/bin/ls /
-/usr/bin/ls /
+          
+          /system/bin/ls /
+          /usr/bin/ls /
+
 Use exit to leave the interactive session. Changes to the module-backed directories persist across sessions.
+
 Framework Edition: bootstrap
+
 The Framework Edition deliberately ships without a prebuilt GNU runtime. Install the module first, then prepare compatible Arch Linux ARM packages, including glibc, its AArch64 dynamic linker, and any GNU tools and dependencies you need.
+
 Use Termux to provide Python, curl, GNU tar, coreutils, sed and the required decompressors (xz, zstd). The bootstrap installer expects the standard Termux installation path (/data/data/com.termux/files/usr/bin).
+
 Download the required packages with tools/pacfetch.py into /data/local/tmp, review and independently verify them, then run the bootstrap installer from a root shell outside GNU/Android:
-/system/bin/sh /data/adb/modules/gnu_android/tools/install-bootstraping.sh
+       
+       /system/bin/sh    /data/adb/modules/gnu_android/tools/install-bootstraping.sh
+
 The bootstrap installer accepts .pkg.tar.xz and .pkg.tar.zst archives. After installing the necessary runtime, use gnu-shell --check to verify it. Consult the package documentation below for fetching options and limitations.
+
 Package management
+
 One tool to fetch. One tool to install.
 The utilities in tools/ intentionally separate dependency resolution from installation:
+
 Tool
+
 Purpose
-pacfetch.py
+    
+    pacfetch.py
 Resolve dependencies, fetch packages, reuse cached downloads and check SHA-256 hashes.
 install.sh
 Extract XZ package archives and merge their payloads into the module.
